@@ -10,8 +10,8 @@
  */
 window.COIN = {
   ticker: "PIDX",
-  ca: null,
-  ponsUrl: null,
+  ca: "0x633658ae61db1c5faa146f20d364d4b09f19beb5",
+  ponsUrl: "https://ponsfamily.com/launchpad/0x633658ae61db1c5faa146f20d364d4b09f19beb5",
   explorerBase: "https://robinhoodchain.blockscout.com/address/"
 };
 
