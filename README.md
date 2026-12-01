@@ -2,7 +2,7 @@
 
 A sortable, filterable table of AI model API prices (USD per 1M tokens, standard tier) across OpenAI, Anthropic, Google, xAI, Mistral and DeepSeek, plus a cost calculator that shows daily and monthly cost for up to four models side by side.
 
-Static site: plain HTML/CSS/JS, no build step, no backend, no tracking. Coin: `$PIDX` (placeholder ticker, set in `config.js`).
+Static site: plain HTML/CSS/JS, no build step, no backend, no analytics. Coin: `$PIDX` (placeholder ticker, set in `config.js`).
 
 ## Files
 
@@ -28,15 +28,15 @@ Then open http://127.0.0.1:8744/. A server is needed because the page fetches `d
 ## Deploy (Cloudflare Pages)
 
 ```bash
-npx wrangler pages deploy . --project-name lowfloat-price-index --branch main
+./deploy.sh
 ```
 
-`README.md`, `STATUS.md` and dotfiles are harmless if uploaded, but the deploy script in STATUS.md stages only the site files.
+`deploy.sh` copies only the public files (`index.html`, `404.html`, `config.js`, `_headers`, `css/`, `js/`, `data/`, `docs/`) to a temp folder and runs `wrangler pages deploy` on it, so README, STATUS and git files are never uploaded. Live URL: https://lowfloat-price-index.pages.dev
 
 ## Launch morning: set the contract address
 
 1. Edit `config.js`: set `ca` to the contract address and `ponsUrl` to the coin's Pons page. Optionally set `explorerBase` (Robinhood Chain explorer token URL prefix; the page appends the CA).
-2. Redeploy with the command above (about 1 minute).
+2. Redeploy with `./deploy.sh` (about 1 minute).
 3. Open the live site and check: the CA shows, Copy CA copies, and Buy on Pons opens the right page.
 
 While `ca` is `null`, the strip says "launching today on Pons" and Copy / Buy / Explorer are disabled. GitHub and X links stay hidden until set in `window.LINKS`.
