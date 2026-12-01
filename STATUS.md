@@ -67,7 +67,7 @@ All other 32 rows are VERIFIED. Each number was read from the provider's officia
 
 ## Known issues / needs you
 
-- **GitHub link is hidden** on purpose. The code is in a **private** repo, `offbyone-labs/lowfloat-price-index` (commits signed "Lowfloat Labs" with a GitHub no-reply email, no personal name or email), and the owner chose to keep it private. A private repo link would open a 404 page for visitors. The X link (`https://x.com/LowFloatLabs`) is on.
+- **GitHub link is on:** the repo `offbyone-labs/lowfloat-price-index` was made public after launch (2026-12-01).
 - **Explorer** is Blockscout (`https://robinhoodchain.blockscout.com/address/` + CA). It turns on when `ca` is set.
 - **Ticker** `$PIDX`: no Pons launch used this ticker or a similar name as of 2026-12-01 16:20 UTC (newest 480 launches checked).
 - **Safari:** not tested on a real Safari or iPhone. The code avoids Safari-incompatible features (no `:has`, `Array.at`, etc.), inputs are 16px to stop iOS zoom, and it was tested in Chromium at 1366px and 375px. Worth a 1-minute check on your phone.
