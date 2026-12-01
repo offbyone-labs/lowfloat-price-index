@@ -1,10 +1,10 @@
 # STATUS — Product 4: AI Model Price Index
 
-**Live:** https://lowfloat-price-index.pages.dev (HTTPS, Cloudflare Pages project `lowfloat-price-index`)
-**Docs:** https://lowfloat-price-index.pages.dev/docs/
-**Data:** https://lowfloat-price-index.pages.dev/data/prices.json
+**Live:** https://price-index.quintelagent.com (custom domain; same site also at https://lowfloat-price-index.pages.dev, Cloudflare Pages project `lowfloat-price-index`)
+**Docs:** https://price-index.quintelagent.com/docs/
+**Data:** https://price-index.quintelagent.com/data/prices.json
 **Brand / coin:** Lowfloat Labs · `$PIDX` (placeholder ticker; change in `config.js`)
-**State:** Done and deployed. `ca: null`, so the CA strip shows "launching today on Pons".
+**State:** Ready to launch. `ca: null`, so the CA strip shows "launching today on Pons". X link and Blockscout explorer are set. The local launch kit (Pons form fields, X posts, logo, banners) is in `launch/`, which is gitignored.
 
 ## What works (all real data, no sample data anywhere)
 
@@ -67,19 +67,21 @@ All other 32 rows are VERIFIED. Each number was read from the provider's officia
 
 ## Known issues / needs you
 
-- **GitHub and X links are hidden.** The code is in a **private** repo, `offbyone-labs/lowfloat-price-index` (commits signed "Lowfloat Labs" with a GitHub no-reply email, no personal name or email). A private repo link opens a 404 page for visitors, so it isn't on the site yet. To show it: make the repo public, set `window.LINKS = { x: "https://x.com/<handle>", github: "https://github.com/offbyone-labs/lowfloat-price-index" }` in `config.js`, and redeploy. Both links appear automatically once set.
-- **Explorer button** stays disabled after launch unless you set `explorerBase` (the Robinhood Chain explorer token URL prefix) in `config.js`.
-- **Ticker** `$PIDX` is a placeholder.
+- **GitHub link is hidden** on purpose. The code is in a **private** repo, `offbyone-labs/lowfloat-price-index` (commits signed "Lowfloat Labs" with a GitHub no-reply email, no personal name or email), and the owner chose to keep it private. A private repo link would open a 404 page for visitors. The X link (`https://x.com/LowFloatLabs`) is on.
+- **Explorer** is Blockscout (`https://robinhoodchain.blockscout.com/address/` + CA). It turns on when `ca` is set.
+- **Ticker** `$PIDX`: no Pons launch used this ticker or a similar name as of 2026-12-01 16:20 UTC (newest 480 launches checked).
 - **Safari:** not tested on a real Safari or iPhone. The code avoids Safari-incompatible features (no `:has`, `Array.at`, etc.), inputs are 16px to stop iOS zoom, and it was tested in Chromium at 1366px and 375px. Worth a 1-minute check on your phone.
 - **Python's default HTTP client gets 403** on `/data/prices.json` from a Cloudflare account-level bot setting. Browsers, curl and node get 200, and the site itself is unaffected.
 - **No automatic re-check of prices.** That's listed as "Planned" on the site. Prices go stale as providers change them; re-check before big promotion pushes.
 
 ## Launch-morning steps for this coin
 
-1. Edit `config.js`: set `ca` and `ponsUrl` (plus `explorerBase`, `LINKS.x` and `LINKS.github` if ready).
-2. From this folder, run `./deploy.sh` (about 1 min).
-3. Open https://lowfloat-price-index.pages.dev and check: the CA shows, Copy CA works, and Buy on Pons opens the coin.
-4. Commit: `git commit -am "Set CA"`.
+Full kit with the Pons form fields, X posts and images: `launch/LAUNCH-KIT.md` (local only).
+
+1. Launch on Pons with `launch/pidx-logo-1000.png`, name `AI Model Price Index`, ticker `PIDX`, website `https://price-index.quintelagent.com`, X `https://x.com/LowFloatLabs`.
+2. From this folder: `./scripts/set-ca.sh 0x<CA>`. It sets `ca` and `ponsUrl`, deploys, waits until both addresses serve the CA, and commits locally (then `git push`).
+3. Open https://price-index.quintelagent.com and check: the CA shows, and Copy CA, Buy on Pons and Explorer work.
+4. Post the launch post and add the row to `launch-tracker.csv`.
 
 ## QA checklist
 

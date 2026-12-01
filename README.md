@@ -31,15 +31,21 @@ Then open http://127.0.0.1:8744/. A server is needed because the page fetches `d
 ./deploy.sh
 ```
 
-`deploy.sh` copies only the public files (`index.html`, `404.html`, `config.js`, `_headers`, `css/`, `js/`, `data/`, `docs/`) to a temp folder and runs `wrangler pages deploy` on it, so README, STATUS and git files are never uploaded. Live URL: https://lowfloat-price-index.pages.dev
+`deploy.sh` copies only the public files (`index.html`, `404.html`, `config.js`, `_headers`, `css/`, `js/`, `data/`, `docs/`) to a temp folder and runs `wrangler pages deploy` on it, so README, STATUS, scripts and git files are never uploaded. Live URL: https://price-index.quintelagent.com (custom domain on the Pages project; https://lowfloat-price-index.pages.dev serves the same site)
 
-## Launch morning: set the contract address
+## Launch day: set the contract address
 
-1. Edit `config.js`: set `ca` to the contract address and `ponsUrl` to the coin's Pons page. Optionally set `explorerBase` (Robinhood Chain explorer token URL prefix; the page appends the CA).
-2. Redeploy with `./deploy.sh` (about 1 minute).
-3. Open the live site and check: the CA shows, Copy CA copies, and Buy on Pons opens the right page.
+One command:
 
-While `ca` is `null`, the strip says "launching today on Pons" and Copy / Buy / Explorer are disabled. GitHub and X links stay hidden until set in `window.LINKS`.
+```bash
+./scripts/set-ca.sh 0xYOURCONTRACTADDRESS
+```
+
+It sets `ca` and `ponsUrl` (`https://ponsfamily.com/launchpad/<ca>`) in `config.js`, runs `./deploy.sh`, waits until both live addresses serve the CA, and commits locally. Add `--dry-run` to test it on a temp copy without deploying.
+
+By hand: edit `ca` and `ponsUrl` in `config.js`, run `./deploy.sh`, then check on the live site that the CA shows and that Copy CA, Buy on Pons and Explorer work. `explorerBase` is already set to Blockscout (`https://robinhoodchain.blockscout.com/address/`).
+
+While `ca` is `null`, the strip says "launching today on Pons" and Copy / Buy / Explorer are disabled. GitHub and X links stay hidden until set in `window.LINKS` (X is set; GitHub stays hidden while the repo is private).
 
 ## Updating prices
 

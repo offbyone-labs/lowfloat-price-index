@@ -1,15 +1,12 @@
 /*
  * The ONLY place the coin details live. The page reads this at load.
  *
- * Launch morning:
- *   1. set `ca` to the contract address from Pons
- *   2. set `ponsUrl` to the coin's Pons page
- *   3. (optional) set `explorerBase` to the Robinhood Chain explorer token URL prefix,
- *      e.g. "https://<explorer-host>/token/". The page appends the CA.
- *   4. redeploy: ./deploy.sh   (from the price-index folder)
+ * Launch day, one command (sets ca + ponsUrl, deploys, checks, commits):
+ *   ./scripts/set-ca.sh 0xYOURCONTRACTADDRESS
+ * By hand: set `ca` and `ponsUrl` (https://ponsfamily.com/launchpad/<ca>), then ./deploy.sh
  *
  * While `ca` is null, the CA strip shows "launching today on Pons" and the
- * Copy / Buy / Explorer controls are disabled.
+ * Copy / Buy / Explorer controls are disabled. `explorerBase` + ca = explorer link.
  */
 window.COIN = {
   ticker: "PIDX",
