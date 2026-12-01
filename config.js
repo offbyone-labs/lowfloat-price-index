@@ -15,7 +15,7 @@ window.COIN = {
   ticker: "PIDX",
   ca: null,
   ponsUrl: null,
-  explorerBase: null
+  explorerBase: "https://robinhoodchain.blockscout.com/address/"
 };
 
 /* Social links. Leave null to hide the link (never point to a dead page). */
