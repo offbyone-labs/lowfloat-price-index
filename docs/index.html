@@ -59,12 +59,12 @@
     <li><b>Input / Output</b>: USD per 1 million tokens, at the provider's <b>standard</b> tier. Batch, flex, priority/fast and regional surcharges are not included.</li>
     <li><b>Cached in</b>: the price per 1M input tokens served from the prompt cache (a "cache hit" or "cache read"). A dash means the provider lists no cached price. Cache-write fees are not shown.</li>
     <li><b>Blend 3:1</b>: <code>(3 × input + output) ÷ 4</code>. It's one number for rough sorting, assuming three input tokens for every output token. Your real ratio may differ, so use the calculator.</li>
-    <li><b>Context</b>: the maximum context window in tokens, from the provider's model page.</li>
+    <li><b>Context</b>: the maximum context window in tokens, from the provider's model page. Where a provider lists a lower maximum input, the calculator uses that too.</li>
     <li><b>*</b> marks a model with a long-prompt tier. Above a prompt-size threshold, the whole request is billed at a higher rate. The table shows that rate under the base price.</li>
   </ul>
 
   <h2>Verified vs. unverified</h2>
-  <p>Every row stores the URL of the page its price came from and the date it was checked.</p>
+  <p>Every row stores the URL of the page its price came from and the date it was checked (US Pacific calendar date).</p>
   <table>
     <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
     <tbody>
@@ -83,6 +83,7 @@ cost/req   = (input × (1 − cache%) × rate.input
             + output               × rate.output) ÷ 1,000,000
 cost/day   = cost/req × requests per day
 cost/month = cost/day × 30</code></pre>
+  <p>If a request is larger than a model can take (prompt over its maximum input, or prompt + output over its context window), the calculator shows <b>EXCEEDS CONTEXT</b> instead of a cost and leaves that model out of the "cheapest" pick.</p>
   <p>In <b>Tokens / day</b> mode, the calculator doesn't know the size of each prompt, so it always uses base-tier rates. If a model has no cached price, the cache share is ignored for that model and full input price is used.</p>
   <p>Not included: tax, cache-write fees, batch discounts, tool or search fees, image/audio inputs, and regional surcharges. DeepSeek is shown at its peak-hour price; its off-peak price is half.</p>
   <p>A comparison can be shared as a link. The models and inputs are stored in the part of the URL after <code>#</code>, which is never sent to a server.</p>
@@ -102,6 +103,7 @@ cost/month = cost/day × 30</code></pre>
     "cached_input": 0.10,     // USD per 1M cached input tokens, or null
     "output": 10.00,          // USD per 1M output tokens
     "context": 1050000,       // tokens
+    "max_input": 922000,      // optional: max prompt tokens, if lower than context
     "long": {                 // or null
       "from": 272001,         // first prompt size billed at the long rate
       "input": 4.00, "cached_input": 0.20, "output": 15.00

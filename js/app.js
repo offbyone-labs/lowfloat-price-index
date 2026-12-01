@@ -156,7 +156,7 @@
           '<td class="num" data-label="Context">' + fmtCtx(m.context) + "</td>" +
           '<td class="cell-status" data-label="Status"><span class="badge ' + (m.status === "VERIFIED" ? "ok" : "unv") + '">' + esc(m.status) + "</span></td>" +
           '<td class="cell-src" data-label="Source"><a class="src" href="' + esc(m.source_url) + '" target="_blank" rel="noopener" title="Checked ' + esc(m.checked) + '">' + esc(host(m.source_url)) + ' <svg class="i" style="width:12px;height:12px;vertical-align:-1px"><use href="#i-ext"/></svg></a></td>' +
-          '<td class="cell-add"><button type="button" class="add-btn" data-add="' + esc(m.id) + '" aria-pressed="' + picked + '" aria-label="' + (picked ? "Remove " : "Add ") + esc(m.model) + (picked ? " from" : " to") + ' calculator"><svg class="i"><use href="' + (picked ? "#i-check" : "#i-plus") + '"/></svg></button></td>' +
+          '<td class="cell-add"><button type="button" class="add-btn" data-add="' + esc(m.id) + '" aria-pressed="' + picked + '" aria-label="Compare ' + esc(m.model) + ' in calculator"><svg class="i" aria-hidden="true"><use href="' + (picked ? "#i-check" : "#i-plus") + '"/></svg></button></td>' +
           "</tr>";
       }).join("");
     }
@@ -168,9 +168,26 @@
       if (on) th.setAttribute("aria-sort", state.sort.dir === "asc" ? "ascending" : "descending"); else th.removeAttribute("aria-sort");
       th.querySelector(".arr").textContent = on ? (state.sort.dir === "asc" ? "▲" : "▼") : "";
     });
+    // Keep the sort <select> truthful: show "Custom" when a header sort has no matching option.
     var sel = $("sort-sel"), v = state.sort.key + ":" + state.sort.dir;
     var has = Array.prototype.some.call(sel.options, function (o) { return o.value === v; });
-    if (has) sel.value = v;
+    sel.value = has ? v : "custom";
+  }
+  /* Re-render while keeping keyboard focus on the same logical control. */
+  function keepFocus(fn) {
+    var a = document.activeElement, sel = null;
+    if (a && a !== document.body) {
+      ["data-add", "data-prov", "data-remove"].some(function (attr) {
+        var v = a.getAttribute(attr);
+        if (v != null) { sel = "[" + attr + '="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]'; return true; }
+        return false;
+      });
+    }
+    fn();
+    if (!sel) return;
+    var el = document.querySelector(sel);
+    if (el) el.focus({ preventScroll: true });
+    else if (/data-remove/.test(sel)) $("add-sel").focus({ preventScroll: true });
   }
   var countTimer = null, countText = "";
   function setCount(text) { countText = text; if (!countTimer) $("count-line").textContent = text; }
@@ -201,14 +218,14 @@
     if (i !== -1) state.picked.splice(i, 1);
     else if (state.picked.length >= MAX_PICK) { flashCount("The calculator holds " + MAX_PICK + " models. Remove one first."); return; }
     else state.picked.push(id);
-    renderTable(); renderCalc();
+    keepFocus(function () { renderTable(); renderCalc(); });
   }
   function renderPicker() {
     var list = $("picked-list");
     list.innerHTML = state.picked.length ? state.picked.map(function (id) {
       var m = state.byId[id];
       return '<div class="picked-item"><span>' + esc(m.model) + (m.status !== "VERIFIED" ? ' <span class="badge unv">UNVERIFIED</span>' : "") +
-        '</span><button type="button" data-remove="' + esc(id) + '" aria-label="Remove ' + esc(m.model) + '"><svg class="i" style="width:14px;height:14px"><use href="#i-close"/></svg></button></div>';
+        '</span><button type="button" data-remove="' + esc(id) + '" aria-label="Remove ' + esc(m.model) + '"><svg class="i" aria-hidden="true" style="width:14px;height:14px"><use href="#i-close"/></svg></button></div>';
     }).join("") : '<p class="hint">No models picked. Add one below or tap + in the table.</p>';
     var sel = $("add-sel");
     var full = state.picked.length >= MAX_PICK;
@@ -217,8 +234,9 @@
         .map(function (m) { return '<option value="' + esc(m.id) + '">' + esc(m.model) + (m.status !== "VERIFIED" ? " (UNVERIFIED)" : "") + "</option>"; }).join("");
       return opts ? '<optgroup label="' + esc(state.data.providers[pid].name) + '">' + opts + "</optgroup>" : "";
     }).join("");
-    sel.innerHTML = '<option value="">' + (full ? "Calculator full (" + MAX_PICK + "/" + MAX_PICK + ")" : "+ Add a model…") + "</option>" + groups;
+    sel.innerHTML = '<option value="">' + (full ? "Calculator full (" + MAX_PICK + "/" + MAX_PICK + ")" : "Choose a model…") + "</option>" + groups;
     sel.disabled = full;
+    $("add-btn").disabled = full;
   }
   function readInputs() {
     state.req = num($("f-req").value, 0);
@@ -244,13 +262,24 @@
     $("tok-fields").hidden = mode !== "tok";
     if (!silent) renderCalc();
   }
+  /* A request the API would reject: prompt over the max input, or prompt + output over the context window. */
+  function tooBig(m) {
+    if (state.mode !== "req") return false;
+    var maxIn = m.max_input || m.context;
+    return !!((maxIn && state.inTok > maxIn) || (m.context && state.inTok + state.outTok > m.context));
+  }
   function computeRow(m) {
     if (state.mode === "req") {
       var per = cost(m, state.inTok, state.outTok, state.inTok, state.cache);
-      return { m: m, per: per.usd, day: per.usd * state.req, long: per.long, cacheApplied: per.cacheApplied };
+      return { m: m, per: per.usd, day: per.usd * state.req, long: per.long, cacheApplied: per.cacheApplied, over: tooBig(m) };
     }
     var d = cost(m, state.tin, state.tout, null, state.cache);
-    return { m: m, per: null, day: d.usd, long: false, cacheApplied: d.cacheApplied };
+    return { m: m, per: null, day: d.usd, long: false, cacheApplied: d.cacheApplied, over: false };
+  }
+  var statusTimer = null;
+  function announce(text) {
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { $("calc-status").textContent = text; }, 600);
   }
   function renderCalc() {
     renderPicker();
@@ -258,30 +287,43 @@
     if (!state.picked.length) {
       body.innerHTML = '<tr><td colspan="5" style="text-align:left">Add a model to see costs.</td></tr>';
       $("calc-note").textContent = "";
+      announce("No models in the calculator.");
       return;
     }
     var rows = state.picked.map(function (id) { return computeRow(state.byId[id]); });
-    rows.sort(function (a, b) { return a.day - b.day; });
-    var max = Math.max.apply(null, rows.map(function (r) { return r.day; })) || 1;
-    var cheapest = rows.length > 1 && rows[0].day < rows[rows.length - 1].day ? rows[0].m.id : null;
+    rows.sort(function (a, b) { return (a.over - b.over) || (a.day - b.day); });
+    var ok = rows.filter(function (r) { return !r.over; });
+    var days = ok.map(function (r) { return r.day; });
+    var max = Math.max.apply(null, days.concat([0])) || 1;
+    var minDay = days.length ? Math.min.apply(null, days) : null;
+    // Cheapest = every fitting row at the minimum, only when there is something pricier to compare against.
+    var hasCheapest = ok.length > 1 && minDay < Math.max.apply(null, days);
     body.innerHTML = rows.map(function (r) {
+      var cheap = hasCheapest && !r.over && r.day === minDay;
       var tags = "";
       if (r.m.status !== "VERIFIED") tags += ' <span class="badge unv">UNVERIFIED</span>';
-      if (r.long) tags += ' <span class="badge">LONG-PROMPT RATE</span>';
-      if (r.m.id === cheapest) tags += ' <span class="badge ok">CHEAPEST</span>';
-      return '<tr' + (r.m.id === cheapest ? ' class="cheapest"' : "") + ">" +
+      if (r.over) tags += ' <span class="badge unv">EXCEEDS CONTEXT</span>';
+      else if (r.long) tags += ' <span class="badge">LONG-PROMPT RATE</span>';
+      if (cheap) tags += ' <span class="badge ok">CHEAPEST</span>';
+      var dash = "<td>—</td>";
+      return '<tr' + (cheap ? ' class="cheapest"' : "") + ">" +
         '<td><span class="m-name">' + esc(r.m.model) + "</span>" + tags + '<span class="m-prov">' + esc(provName(r.m)) + "</span></td>" +
+        (r.over ? dash + dash + dash + '<td class="bar-cell"></td>' :
         "<td>" + (r.per == null ? "—" : fmtPer(r.per)) + "</td>" +
         '<td class="big">' + fmtUSD(r.day) + "</td>" +
         '<td class="big">' + fmtUSD(r.day * DAYS_PER_MONTH) + "</td>" +
-        '<td class="bar-cell"><div class="bar" style="width:' + Math.max(1, (r.day / max) * 100).toFixed(1) + '%"></div></td></tr>';
+        '<td class="bar-cell"><div class="bar" style="width:' + Math.max(1, (r.day / max) * 100).toFixed(1) + '%"></div></td>') + "</tr>";
     }).join("");
+    var low = ok[0];
+    announce(low ? (hasCheapest ? "Cheapest: " : "Lowest: ") + low.m.model + ", " + fmtUSD(low.day) + " per day, " + fmtUSD(low.day * DAYS_PER_MONTH) + " per month." : "No picked model fits this prompt size.");
 
     var notes = [];
     if (state.mode === "req") {
       notes.push(fmtInt(state.req) + " requests/day × (" + fmtInt(state.inTok) + " in + " + fmtInt(state.outTok) + " out) = " +
         fmtInt(state.req * state.inTok) + " input and " + fmtInt(state.req * state.outTok) + " output tokens per day.");
-      if (rows.some(function (r) { return r.long; })) notes.push("LONG-PROMPT RATE: the prompt size is over that model's threshold, so its higher rate is used for the whole request.");
+      if (rows.some(function (r) { return r.long && !r.over; })) notes.push("LONG-PROMPT RATE: the prompt size is over that model's threshold, so its higher rate is used for the whole request.");
+      var over = rows.filter(function (r) { return r.over; }).map(function (r) { return r.m.model + " (" + fmtCtx(r.m.max_input || r.m.context) + (r.m.max_input ? " max input" : " context") + ")"; });
+      if (over.length) notes.push("EXCEEDS CONTEXT: a request this size won't fit " + over.join(", ") + ", so no cost is shown.");
     } else {
       notes.push("Token mode doesn't know your prompt size, so base-tier rates are used. Switch to Requests / day to apply long-prompt tiers.");
     }
@@ -311,10 +353,19 @@
     var ids = (p.get("c") || "").split(",").filter(function (id) { return state.byId[id]; });
     state.picked = ids.filter(function (id, i) { return ids.indexOf(id) === i; }).slice(0, MAX_PICK);
     state.mode = p.get("m") === "tok" ? "tok" : "req";
-    state.req = num(p.get("r"), state.req); state.inTok = num(p.get("i"), state.inTok); state.outTok = num(p.get("o"), state.outTok);
-    state.tin = num(p.get("ti"), state.tin); state.tout = num(p.get("to"), state.tout);
-    state.cache = Math.min(0.9, num(p.get("k"), 0) / 100);
+    // Missing keys keep the current value (Number(null) would be 0).
+    function hnum(k, f) { var v = p.get(k); return v == null || v === "" ? f : num(v, f); }
+    state.req = hnum("r", state.req); state.inTok = hnum("i", state.inTok); state.outTok = hnum("o", state.outTok);
+    state.tin = hnum("ti", state.tin); state.tout = hnum("to", state.tout);
+    // Snap to the slider's 5% step so the slider and state always agree.
+    state.cache = Math.min(0.9, Math.round(hnum("k", 0) / 5) * 5 / 100);
     return true;
+  }
+  function applyHash() {
+    if (!readHash()) return;
+    writeInputs(); renderTable(); renderCalc();
+    $("calc").scrollIntoView();
+    $("calc-h").focus({ preventScroll: true });
   }
 
   /* ---------- sample card, marquee, stats ---------- */
@@ -365,6 +416,7 @@
     $("verified-only").addEventListener("change", function (e) { state.verifiedOnly = e.target.checked; renderTable(); });
     $("ctx-sel").addEventListener("change", function (e) { state.minCtx = Number(e.target.value) || 0; renderTable(); });
     $("sort-sel").addEventListener("change", function (e) {
+      if (e.target.value === "custom") return;
       var p = e.target.value.split(":"); state.sort = { key: p[0], dir: p[1] }; renderTable();
     });
     $("chips").addEventListener("click", function (e) {
@@ -374,7 +426,7 @@
       else if (state.providers.has(id)) state.providers.delete(id);
       else state.providers.add(id);
       if (state.providers.size === Object.keys(state.data.providers).length) state.providers.clear();
-      renderChips(); renderTable();
+      keepFocus(function () { renderChips(); renderTable(); });
     });
     document.querySelector("#price-table thead").addEventListener("click", function (e) {
       var th = e.target.closest("th[data-sort]"); if (!th) return;
@@ -389,7 +441,12 @@
     $("picked-list").addEventListener("click", function (e) {
       var b = e.target.closest("[data-remove]"); if (b) togglePick(b.getAttribute("data-remove"));
     });
-    $("add-sel").addEventListener("change", function (e) { if (e.target.value) togglePick(e.target.value); });
+    // Add on an explicit button press (a select "change" fires per arrow key on some platforms).
+    $("add-btn").addEventListener("click", function () {
+      var v = $("add-sel").value;
+      if (v) { togglePick(v); $("add-sel").focus({ preventScroll: true }); }
+      else $("add-sel").focus();
+    });
     ["f-req", "f-in", "f-out", "f-tin", "f-tout", "f-cache"].forEach(function (id) {
       $(id).addEventListener("input", function () { readInputs(); renderCalc(); });
     });
@@ -407,8 +464,21 @@
       var done = function (ok) { t.textContent = ok ? "Link copied" : url; setTimeout(function () { t.textContent = ""; }, 4000); };
       (window.__copyText ? window.__copyText(url) : Promise.resolve(false)).then(done);
     });
-    window.addEventListener("hashchange", function () {
-      if (readHash()) { writeInputs(); renderTable(); renderCalc(); $("calc").scrollIntoView(); }
+    window.addEventListener("hashchange", applyHash);
+    // In-page comparison links (#c=...) apply even if the hash hasn't changed.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#c="]'); if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, "", a.getAttribute("href"));
+      applyHash();
+    });
+    var mq = $("mq-toggle");
+    mq.addEventListener("click", function () {
+      var wrap = $("marquee-wrap");
+      var nowPaused = !wrap.classList.contains("paused");
+      wrap.classList.toggle("paused", nowPaused);
+      mq.textContent = nowPaused ? "Play" : "Pause";
+      mq.setAttribute("aria-label", (nowPaused ? "Play" : "Pause") + " scrolling prices");
     });
   }
 
@@ -426,7 +496,7 @@
     if (!fromHash) state.picked = DEFAULT_PICKS.filter(function (id) { return state.byId[id]; });
     renderChips(); renderStats(); renderMarquee(); renderSample();
     writeInputs(); renderTable(); renderCalc(); tick();
-    if (fromHash) $("calc").scrollIntoView();
+    if (fromHash) { $("calc").scrollIntoView(); $("calc-h").focus({ preventScroll: true }); }
   }
 
   setInterval(tick, 1000); tick();

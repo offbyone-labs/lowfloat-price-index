@@ -1,319 +1,662 @@
 {
   "name": "Lowfloat Labs AI Model Price Index",
   "checked": "2026-11-30",
+  "checked_note": "Dates are the US Pacific calendar date of the check.",
+  "recheck": {
+    "date": "2026-11-30",
+    "method": "Every row was read from the provider page, then re-read independently by a second check that compared every number. All VERIFIED rows matched."
+  },
   "currency": "USD",
   "unit": "per 1M tokens",
   "tier": "Standard (not batch, not priority/fast)",
   "providers": {
-    "openai": { "name": "OpenAI", "pricing_url": "https://developers.openai.com/api/docs/pricing" },
-    "anthropic": { "name": "Anthropic", "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing" },
-    "google": { "name": "Google", "pricing_url": "https://aistudio.google.com/docs/pricing" },
-    "xai": { "name": "xAI", "pricing_url": "https://docs.grok.com/docs/models" },
-    "mistral": { "name": "Mistral", "pricing_url": "https://docs.mistral.ai/inference/pricing" },
-    "deepseek": { "name": "DeepSeek", "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing" }
+    "openai": {
+      "name": "OpenAI",
+      "pricing_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    "anthropic": {
+      "name": "Anthropic",
+      "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    "google": {
+      "name": "Google",
+      "pricing_url": "https://aistudio.google.com/docs/pricing"
+    },
+    "xai": {
+      "name": "xAI",
+      "pricing_url": "https://docs.grok.com/docs/models"
+    },
+    "mistral": {
+      "name": "Mistral",
+      "pricing_url": "https://docs.mistral.ai/inference/pricing"
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing"
+    }
   },
   "models": [
     {
-      "id": "gpt-6.2-astra", "provider": "openai", "model": "gpt-6.2-astra",
-      "input": 8.00, "cached_input": 0.40, "output": 40.00, "context": 1050000,
-      "long": { "from": 272001, "input": 16.00, "cached_input": 0.80, "output": 60.00 },
+      "id": "gpt-6.2-astra",
+      "provider": "openai",
+      "model": "gpt-6.2-astra",
+      "input": 8.0,
+      "cached_input": 0.4,
+      "output": 40.0,
+      "context": 1050000,
+      "long": {
+        "from": 272001,
+        "input": 16.0,
+        "cached_input": 0.8,
+        "output": 60.0
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-6.2-sol", "provider": "openai", "model": "gpt-6.2-sol",
-      "input": 2.00, "cached_input": 0.10, "output": 10.00, "context": 1050000,
-      "long": { "from": 272001, "input": 4.00, "cached_input": 0.20, "output": 15.00 },
+      "id": "gpt-6.2-sol",
+      "provider": "openai",
+      "model": "gpt-6.2-sol",
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0,
+      "context": 1050000,
+      "long": {
+        "from": 272001,
+        "input": 4.0,
+        "cached_input": 0.2,
+        "output": 15.0
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-6.1-terra", "provider": "openai", "model": "gpt-6.1-terra",
-      "input": 1.00, "cached_input": 0.05, "output": 5.00, "context": 1050000,
-      "long": { "from": 272001, "input": 2.00, "cached_input": 0.10, "output": 7.50 },
+      "id": "gpt-6.1-terra",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "input": 1.0,
+      "cached_input": 0.05,
+      "output": 5.0,
+      "context": 1050000,
+      "long": {
+        "from": 272001,
+        "input": 2.0,
+        "cached_input": 0.1,
+        "output": 7.5
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-6-luna", "provider": "openai", "model": "gpt-6-luna",
-      "input": 0.10, "cached_input": 0.01, "output": 0.50, "context": 1050000,
-      "long": { "from": 272001, "input": 0.20, "cached_input": 0.02, "output": 0.75 },
+      "id": "gpt-6-luna",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "context": 1050000,
+      "long": {
+        "from": 272001,
+        "input": 0.2,
+        "cached_input": 0.02,
+        "output": 0.75
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-5.6-sol", "provider": "openai", "model": "gpt-5.6-sol",
-      "input": 4.00, "cached_input": 0.40, "output": 20.00, "context": 1050000,
-      "long": { "from": 272001, "input": 8.00, "cached_input": 0.80, "output": 30.00 },
+      "id": "gpt-5.6-sol",
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "input": 4.0,
+      "cached_input": 0.4,
+      "output": 20.0,
+      "context": 1050000,
+      "max_input": 922000,
+      "long": {
+        "from": 272001,
+        "input": 8.0,
+        "cached_input": 0.8,
+        "output": 30.0
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
-      "checked": "2026-11-30", "status": "UNVERIFIED",
-      "notes": ["OpenAI says this is promotional pricing available until November 30, 2026. The regular price after the promo is not published, so this row may be out of date from December 1."]
+      "checked": "2026-11-30",
+      "status": "UNVERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate.",
+        "OpenAI says this is promotional pricing available until November 30, 2026. The regular price after the promo is not published, so this row may be out of date from December 1."
+      ]
     },
     {
-      "id": "gpt-5.6-terra", "provider": "openai", "model": "gpt-5.6-terra",
-      "input": 2.00, "cached_input": 0.20, "output": 12.00, "context": 1050000,
-      "long": { "from": 272001, "input": 4.00, "cached_input": 0.40, "output": 18.00 },
+      "id": "gpt-5.6-terra",
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 12.0,
+      "context": 1050000,
+      "max_input": 922000,
+      "long": {
+        "from": 272001,
+        "input": 4.0,
+        "cached_input": 0.4,
+        "output": 18.0
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-5.6-luna", "provider": "openai", "model": "gpt-5.6-luna",
-      "input": 0.20, "cached_input": 0.02, "output": 1.20, "context": 1050000,
-      "long": { "from": 272001, "input": 0.40, "cached_input": 0.04, "output": 1.80 },
+      "id": "gpt-5.6-luna",
+      "provider": "openai",
+      "model": "gpt-5.6-luna",
+      "input": 0.2,
+      "cached_input": 0.02,
+      "output": 1.2,
+      "context": 1050000,
+      "max_input": 922000,
+      "long": {
+        "from": 272001,
+        "input": 0.4,
+        "cached_input": 0.04,
+        "output": 1.8
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-5.5", "provider": "openai", "model": "gpt-5.5",
-      "input": 5.00, "cached_input": 0.50, "output": 30.00, "context": 1050000,
-      "long": { "from": 272001, "input": 10.00, "cached_input": 1.00, "output": 45.00 },
+      "id": "gpt-5.5",
+      "provider": "openai",
+      "model": "gpt-5.5",
+      "input": 5.0,
+      "cached_input": 0.5,
+      "output": 30.0,
+      "context": 1050000,
+      "long": {
+        "from": 272001,
+        "input": 10.0,
+        "cached_input": 1.0,
+        "output": 45.0
+      },
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models/gpt-5.5",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 272K input tokens are billed at the long-context rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 272K input tokens are billed at the long-context rate."
+      ]
     },
     {
-      "id": "gpt-5.4-mini", "provider": "openai", "model": "gpt-5.4-mini",
-      "input": 0.75, "cached_input": 0.075, "output": 4.50, "context": 400000,
+      "id": "gpt-5.4-mini",
+      "provider": "openai",
+      "model": "gpt-5.4-mini",
+      "input": 0.75,
+      "cached_input": 0.075,
+      "output": 4.5,
+      "context": 400000,
+      "max_input": 272000,
       "long": null,
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "context_source_url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Max input is 272K tokens."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Max input is 272K tokens."
+      ]
     },
-
     {
-      "id": "claude-fable-5-2", "provider": "anthropic", "model": "Claude Fable 5.2",
-      "input": 8.00, "cached_input": 0.20, "output": 40.00, "context": 1000000,
+      "id": "claude-fable-5-2",
+      "provider": "anthropic",
+      "model": "Claude Fable 5.2",
+      "input": 8.0,
+      "cached_input": 0.2,
+      "output": 40.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "context_source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Cached = cache read (hit). Cache writes cost extra."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Cached = cache read (hit). Cache writes cost extra."
+      ]
     },
     {
-      "id": "claude-opus-5-5", "provider": "anthropic", "model": "Claude Opus 5.5",
-      "input": 4.00, "cached_input": 0.20, "output": 20.00, "context": 1000000,
+      "id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "model": "Claude Opus 5.5",
+      "input": 4.0,
+      "cached_input": 0.2,
+      "output": 20.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "context_source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Cached = cache read (hit). Cache writes cost extra."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Cached = cache read (hit). Cache writes cost extra."
+      ]
     },
     {
-      "id": "claude-sonnet-5-5", "provider": "anthropic", "model": "Claude Sonnet 5.5",
-      "input": 2.00, "cached_input": 0.10, "output": 10.00, "context": 1000000,
+      "id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "model": "Claude Sonnet 5.5",
+      "input": 2.0,
+      "cached_input": 0.1,
+      "output": 10.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "context_source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Cached = cache read (hit). Cache writes cost extra."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Cached = cache read (hit). Cache writes cost extra."
+      ]
     },
     {
-      "id": "claude-haiku-5-5", "provider": "anthropic", "model": "Claude Haiku 5.5",
-      "input": 0.10, "cached_input": 0.01, "output": 0.50, "context": 1000000,
-      "long": { "from": 100001, "input": 0.50, "cached_input": 0.05, "output": 2.50 },
+      "id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "model": "Claude Haiku 5.5",
+      "input": 0.1,
+      "cached_input": 0.01,
+      "output": 0.5,
+      "context": 1000000,
+      "long": {
+        "from": 100001,
+        "input": 0.5,
+        "cached_input": 0.05,
+        "output": 2.5
+      },
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "context_source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Prompts over 100,000 tokens (all input, including cache reads and writes) are billed at the long-prompt rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Prompts over 100,000 tokens (all input, including cache reads and writes) are billed at the long-prompt rate."
+      ]
     },
     {
-      "id": "claude-haiku-4-5", "provider": "anthropic", "model": "Claude Haiku 4.5",
-      "input": 1.00, "cached_input": 0.10, "output": 5.00, "context": 200000,
+      "id": "claude-haiku-4-5",
+      "provider": "anthropic",
+      "model": "Claude Haiku 4.5",
+      "input": 1.0,
+      "cached_input": 0.1,
+      "output": 5.0,
+      "context": 200000,
       "long": null,
       "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "context_source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Previous-generation Haiku, still available."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Previous-generation Haiku, still available."
+      ]
     },
-
     {
-      "id": "gemini-4-carbon", "provider": "google", "model": "gemini-4-carbon",
-      "input": 4.00, "cached_input": 0.20, "output": 20.00, "context": 1000000,
+      "id": "gemini-4-carbon",
+      "provider": "google",
+      "model": "gemini-4-carbon",
+      "input": 4.0,
+      "cached_input": 0.2,
+      "output": 20.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Price shown is the rate Google lists starting December 1, 2026. Through November 30 it was $2.00 in / $10.00 out."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Price shown is the rate Google lists starting December 1, 2026. Through November 30 it was $2.00 in / $10.00 out."
+      ]
     },
     {
-      "id": "gemini-4-argon", "provider": "google", "model": "gemini-4-argon",
-      "input": 4.00, "cached_input": 0.20, "output": 20.00, "context": 1000000,
+      "id": "gemini-4-argon",
+      "provider": "google",
+      "model": "gemini-4-argon",
+      "input": 4.0,
+      "cached_input": 0.2,
+      "output": 20.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Price shown is the rate Google lists starting December 1, 2026. Through November 30 it was $2.00 in / $10.00 out."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Price shown is the rate Google lists starting December 1, 2026. Through November 30 it was $2.00 in / $10.00 out."
+      ]
     },
     {
-      "id": "gemini-4-neon", "provider": "google", "model": "gemini-4-neon",
-      "input": 3.00, "cached_input": 0.15, "output": 15.00, "context": 1000000,
+      "id": "gemini-4-neon",
+      "provider": "google",
+      "model": "gemini-4-neon",
+      "input": 3.0,
+      "cached_input": 0.15,
+      "output": 15.0,
+      "context": 1000000,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "gemini-4-hydrogen", "provider": "google", "model": "gemini-4-hydrogen",
-      "input": 1.50, "cached_input": 0.075, "output": 7.50, "context": 1000000,
+      "id": "gemini-4-hydrogen",
+      "provider": "google",
+      "model": "gemini-4-hydrogen",
+      "input": 1.5,
+      "cached_input": 0.075,
+      "output": 7.5,
+      "context": 1000000,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "gemini-3.8-flash", "provider": "google", "model": "gemini-3.8-flash",
-      "input": 0.75, "cached_input": 0.075, "output": 3.75, "context": 1048576,
+      "id": "gemini-3.8-flash",
+      "provider": "google",
+      "model": "gemini-3.8-flash",
+      "input": 0.75,
+      "cached_input": 0.075,
+      "output": 3.75,
+      "context": 1048576,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Google lists a rise to $1.50 in / $7.50 out starting January 1, 2027."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Google lists a rise to $1.50 in / $7.50 out starting January 1, 2027."
+      ]
     },
     {
-      "id": "gemini-3.5-flash-lite", "provider": "google", "model": "gemini-3.5-flash-lite",
-      "input": 0.30, "cached_input": 0.03, "output": 2.50, "context": 1048576,
+      "id": "gemini-3.5-flash-lite",
+      "provider": "google",
+      "model": "gemini-3.5-flash-lite",
+      "input": 0.3,
+      "cached_input": 0.03,
+      "output": 2.5,
+      "context": 1048576,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "gemini-3.1-flash-lite", "provider": "google", "model": "gemini-3.1-flash-lite",
-      "input": 0.25, "cached_input": 0.025, "output": 1.50, "context": 1048576,
+      "id": "gemini-3.1-flash-lite",
+      "provider": "google",
+      "model": "gemini-3.1-flash-lite",
+      "input": 0.25,
+      "cached_input": 0.025,
+      "output": 1.5,
+      "context": 1048576,
       "long": null,
       "source_url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite",
       "context_source_url": "https://aistudio.google.com/docs/models/gemini-3.1-flash-lite",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Text/image/video input price. Audio input costs more."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Text/image/video input price. Audio input costs more."
+      ]
     },
     {
-      "id": "gemini-3.1-pro-preview", "provider": "google", "model": "gemini-3.1-pro-preview",
-      "input": 2.00, "cached_input": 0.20, "output": 12.00, "context": 1048576,
-      "long": { "from": 200001, "input": 4.00, "cached_input": 0.40, "output": 18.00 },
+      "id": "gemini-3.1-pro-preview",
+      "provider": "google",
+      "model": "gemini-3.1-pro-preview",
+      "input": 2.0,
+      "cached_input": 0.2,
+      "output": 12.0,
+      "context": 1048576,
+      "long": {
+        "from": 200001,
+        "input": 4.0,
+        "cached_input": 0.4,
+        "output": 18.0
+      },
       "source_url": "https://aistudio.google.com/docs/pricing",
       "context_source_url": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Preview model. Prompts over 200K tokens are billed at the higher rate."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Preview model. Prompts over 200K tokens are billed at the higher rate."
+      ]
     },
-
     {
-      "id": "grok-4.7", "provider": "xai", "model": "grok-4.7",
-      "input": 2.00, "cached_input": 0.50, "output": 6.00, "context": 500000,
-      "long": { "from": 200000, "input": 4.00, "cached_input": 1.00, "output": 12.00 },
+      "id": "grok-4.7",
+      "provider": "xai",
+      "model": "grok-4.7",
+      "input": 2.0,
+      "cached_input": 0.5,
+      "output": 6.0,
+      "context": 500000,
+      "long": {
+        "from": 200000,
+        "input": 4.0,
+        "cached_input": 1.0,
+        "output": 12.0
+      },
       "source_url": "https://docs.grok.com/docs/models",
       "context_source_url": "https://docs.grok.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."
+      ]
     },
     {
-      "id": "grok-4.3", "provider": "xai", "model": "grok-4.3",
-      "input": 1.25, "cached_input": 0.20, "output": 2.50, "context": 1000000,
-      "long": { "from": 200000, "input": 2.50, "cached_input": 0.40, "output": 5.00 },
+      "id": "grok-4.3",
+      "provider": "xai",
+      "model": "grok-4.3",
+      "input": 1.25,
+      "cached_input": 0.2,
+      "output": 2.5,
+      "context": 1000000,
+      "long": {
+        "from": 200000,
+        "input": 2.5,
+        "cached_input": 0.4,
+        "output": 5.0
+      },
       "source_url": "https://docs.grok.com/docs/models",
       "context_source_url": "https://docs.grok.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."
+      ]
     },
     {
-      "id": "grok-4.20-0309-reasoning", "provider": "xai", "model": "grok-4.20-0309-reasoning",
-      "input": 1.25, "cached_input": 0.20, "output": 2.50, "context": 1000000,
-      "long": { "from": 200000, "input": 2.50, "cached_input": 0.40, "output": 5.00 },
+      "id": "grok-4.20-0309-reasoning",
+      "provider": "xai",
+      "model": "grok-4.20-0309-reasoning",
+      "input": 1.25,
+      "cached_input": 0.2,
+      "output": 2.5,
+      "context": 1000000,
+      "long": {
+        "from": 200000,
+        "input": 2.5,
+        "cached_input": 0.4,
+        "output": 5.0
+      },
       "source_url": "https://docs.grok.com/docs/models",
       "context_source_url": "https://docs.grok.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."
+      ]
     },
     {
-      "id": "grok-4.20-0309-non-reasoning", "provider": "xai", "model": "grok-4.20-0309-non-reasoning",
-      "input": 1.25, "cached_input": 0.20, "output": 2.50, "context": 1000000,
-      "long": { "from": 200000, "input": 2.50, "cached_input": 0.40, "output": 5.00 },
+      "id": "grok-4.20-0309-non-reasoning",
+      "provider": "xai",
+      "model": "grok-4.20-0309-non-reasoning",
+      "input": 1.25,
+      "cached_input": 0.2,
+      "output": 2.5,
+      "context": 1000000,
+      "long": {
+        "from": 200000,
+        "input": 2.5,
+        "cached_input": 0.4,
+        "output": 5.0
+      },
       "source_url": "https://docs.grok.com/docs/models",
       "context_source_url": "https://docs.grok.com/docs/models",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Requests with 200K+ prompt tokens are billed at the higher rate for all tokens in the request."
+      ]
     },
-
     {
-      "id": "mistral-large-4", "provider": "mistral", "model": "Mistral Large 4",
-      "input": 0.70, "cached_input": 0.07, "output": 2.10, "context": 1000000,
+      "id": "mistral-large-4",
+      "provider": "mistral",
+      "model": "Mistral Large 4",
+      "input": 0.7,
+      "cached_input": 0.07,
+      "output": 2.1,
+      "context": 1000000,
       "long": null,
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "context_source_url": "https://docs.mistral.ai/models/mistral-large-4-0",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Docs pricing table and model card agree. A FAQ example on mistral.ai/pricing quotes a different 'Mistral Large' price; we use the docs table."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Docs pricing table and model card agree. A FAQ example on mistral.ai/pricing quotes a different 'Mistral Large' price; we use the docs table."
+      ]
     },
     {
-      "id": "mistral-small-4", "provider": "mistral", "model": "Mistral Small 4",
-      "input": 0.15, "cached_input": null, "output": 0.60, "context": 256000,
+      "id": "mistral-small-4",
+      "provider": "mistral",
+      "model": "Mistral Small 4",
+      "input": 0.15,
+      "cached_input": null,
+      "output": 0.6,
+      "context": 256000,
       "long": null,
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "context_source_url": "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "ministral-3-14b", "provider": "mistral", "model": "Ministral 3 14B",
-      "input": 0.20, "cached_input": null, "output": 0.20, "context": 256000,
+      "id": "ministral-3-14b",
+      "provider": "mistral",
+      "model": "Ministral 3 14B",
+      "input": 0.2,
+      "cached_input": null,
+      "output": 0.2,
+      "context": 256000,
       "long": null,
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "context_source_url": "https://docs.mistral.ai/models/ministral-3-14b-25-12",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "ministral-3-8b", "provider": "mistral", "model": "Ministral 3 8B",
-      "input": 0.15, "cached_input": null, "output": 0.15, "context": 256000,
+      "id": "ministral-3-8b",
+      "provider": "mistral",
+      "model": "Ministral 3 8B",
+      "input": 0.15,
+      "cached_input": null,
+      "output": 0.15,
+      "context": 256000,
       "long": null,
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "context_source_url": "https://docs.mistral.ai/models/ministral-3-8b-25-12",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
     {
-      "id": "ministral-3-3b", "provider": "mistral", "model": "Ministral 3 3B",
-      "input": 0.10, "cached_input": null, "output": 0.10, "context": 256000,
+      "id": "ministral-3-3b",
+      "provider": "mistral",
+      "model": "Ministral 3 3B",
+      "input": 0.1,
+      "cached_input": null,
+      "output": 0.1,
+      "context": 256000,
       "long": null,
       "source_url": "https://docs.mistral.ai/inference/pricing",
       "context_source_url": "https://docs.mistral.ai/models/ministral-3-3b-25-12",
-      "checked": "2026-11-30", "status": "VERIFIED",
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
       "notes": []
     },
-
     {
-      "id": "deepseek-flash", "provider": "deepseek", "model": "deepseek-flash",
-      "input": 0.30, "cached_input": 0.006, "output": 1.20, "context": 1000000,
+      "id": "deepseek-flash",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2,
+      "context": 1000000,
       "long": null,
       "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
       "context_source_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Peak-hour price shown (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri). Off-peak is half: $0.15 in / $0.60 out. Model version: DeepSeek-V4.1-Flash-1017."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Peak-hour price shown (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri). Off-peak is half: $0.15 in / $0.60 out. Model version: DeepSeek-V4.1-Flash-1017."
+      ]
     },
     {
-      "id": "deepseek-v4-pro", "provider": "deepseek", "model": "deepseek-v4-pro",
-      "input": 1.32, "cached_input": 0.044, "output": 3.96, "context": 1000000,
+      "id": "deepseek-v4-pro",
+      "provider": "deepseek",
+      "model": "deepseek-v4-pro",
+      "input": 1.32,
+      "cached_input": 0.044,
+      "output": 3.96,
+      "context": 1000000,
       "long": null,
       "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
       "context_source_url": "https://api-docs.deepseek.com/quick_start/pricing",
-      "checked": "2026-11-30", "status": "VERIFIED",
-      "notes": ["Peak-hour price shown (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri). Off-peak is half: $0.66 in / $1.98 out. Model version: DeepSeek-V4-Pro-0813."]
+      "checked": "2026-11-30",
+      "status": "VERIFIED",
+      "notes": [
+        "Peak-hour price shown (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri). Off-peak is half: $0.66 in / $1.98 out. Model version: DeepSeek-V4-Pro-0813."
+      ]
     }
   ]
 }
