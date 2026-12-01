@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Model Price Index — Lowfloat Labs</title>
+<meta name="description" content="Compare AI model API prices per 1M tokens across OpenAI, Anthropic, Google, xAI, Mistral and DeepSeek, and work out what your workload costs per day and per month. Every row links to the provider's pricing page.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="AI Model Price Index — Lowfloat Labs">
+<meta property="og:description" content="AI API prices per 1M tokens across six providers, with a daily/monthly cost calculator. Every row links to its source.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Crect x='5' y='21' width='22' height='6' fill='%23FF5B1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></symbol>
+</svg>
+
+<!-- 1. TOP BAR -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Lowfloat Labs AI Model Price Index, home">
+      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" fill="#D9D7D2" stroke="#111" stroke-width="3"/><rect x="6" y="22" width="22" height="6" fill="#FF5B1F" stroke="#111" stroke-width="2"/><rect x="6" y="7" width="4" height="12" fill="#111"/></svg>
+      <span class="logo-text">Price Index<small>Lowfloat Labs</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="docs/"><svg class="i"><use href="#i-doc"/></svg>Docs</a>
+      <a href="#" id="nav-gh" hidden><svg class="i"><use href="#i-gh"/></svg><span class="hide-sm">GitHub</span></a>
+      <a href="#" id="nav-x" hidden><svg class="i"><use href="#i-x"/></svg><span class="hide-sm">X</span></a>
+      <a class="btn" href="#app">Open App</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 2. CA STRIP (filled by js/coin.js from config.js) -->
+<div class="ca-strip" role="region" aria-label="Coin contract">
+  <div class="wrap">
+    <span class="ca-ticker" data-coin="ticker">$PIDX</span>
+    <span><span class="ca-label">Contract:</span> <span class="ca-value" data-coin="ca">launching today on Pons</span></span>
+    <span class="ca-actions">
+      <button class="ca-btn" type="button" data-coin="copy" aria-disabled="true"><svg class="i"><use href="#i-copy"/></svg><span>Copy CA</span></button>
+      <a class="ca-btn" data-coin="buy" aria-disabled="true" role="link"><svg class="i"><use href="#i-ext"/></svg>Buy on Pons</a>
+      <a class="ca-btn" data-coin="explorer" aria-disabled="true" role="link"><svg class="i"><use href="#i-ext"/></svg>Explorer</a>
+    </span>
+  </div>
+</div>
+
+<!-- 3. LIVE INDICATOR (real values only) -->
+<div class="live" aria-live="off">
+  <div class="wrap">
+    <span><span class="live-dot" aria-hidden="true"></span>UTC <b id="utc-clock">--:--:--</b></span>
+    <span>Prices checked <b id="live-checked">—</b></span>
+    <span><b id="live-count">—</b> models · <b id="live-prov">—</b> providers</span>
+    <span id="dz-peak" hidden></span>
+  </div>
+</div>
+
+<main>
+<!-- 4. HERO + WORKING PRODUCT -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <span class="kicker">AI model API prices · per 1M tokens</span>
+    <h1 id="hero-h">What does your AI <span class="hl">actually cost?</span></h1>
+    <p class="lede">Compare AI model API prices per 1M tokens across six providers, then see what your workload costs per day and per month. Every row links to the official pricing page it came from.</p>
+  </div>
+</section>
+
+<section id="app" aria-labelledby="table-h">
+  <div class="wrap">
+    <div class="panel">
+      <div class="panel-bar">
+        <span id="table-h">Price table · USD per 1M tokens · standard tier</span>
+        <a href="data/prices.json" class="mono"><svg class="i" style="vertical-align:-4px"><use href="#i-data"/></svg> Raw JSON</a>
+      </div>
+      <div class="filters" role="search">
+        <div class="field search">
+          <label for="q">Search model</label>
+          <input type="search" id="q" placeholder="e.g. sonnet, flash, grok" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sort-sel">Sort by</label>
+          <select id="sort-sel">
+            <option value="blend:asc">Blended price, low → high</option>
+            <option value="blend:desc">Blended price, high → low</option>
+            <option value="input:asc">Input price, low → high</option>
+            <option value="output:asc">Output price, low → high</option>
+            <option value="context:desc">Context window, large → small</option>
+            <option value="provider:asc">Provider A → Z</option>
+            <option value="model:asc">Model A → Z</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ctx-sel">Min context</label>
+          <select id="ctx-sel">
+            <option value="0">Any</option>
+            <option value="200000">200K+</option>
+            <option value="400000">400K+</option>
+            <option value="1000000">1M+</option>
+          </select>
+        </div>
+        <div class="chips" id="chips" aria-label="Filter by provider"></div>
+        <label class="toggle"><input type="checkbox" id="verified-only"> Verified only</label>
+      </div>
+      <div class="result-count"><span id="count-line">Loading prices…</span><span>Tap <svg class="i" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-plus"/></svg> to add a model to the calculator</span></div>
+      <div class="table-scroll">
+        <table class="prices" id="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-sort="model"><button class="sort-btn" type="button">Model <span class="arr"></span></button></th>
+              <th scope="col" class="num" data-sort="input"><button class="sort-btn" type="button">Input <span class="arr"></span></button></th>
+              <th scope="col" class="num" data-sort="cached"><button class="sort-btn" type="button">Cached in <span class="arr"></span></button></th>
+              <th scope="col" class="num" data-sort="output"><button class="sort-btn" type="button">Output <span class="arr"></span></button></th>
+              <th scope="col" class="num" data-sort="blend"><button class="sort-btn" type="button" title="(3 × input + 1 × output) ÷ 4">Blend 3:1 <span class="arr"></span></button></th>
+              <th scope="col" class="num" data-sort="context"><button class="sort-btn" type="button">Context <span class="arr"></span></button></th>
+              <th scope="col" data-sort="status"><button class="sort-btn" type="button">Status <span class="arr"></span></button></th>
+              <th scope="col">Source</th>
+              <th scope="col"><span class="sr-only">Add to calculator</span></th>
+            </tr>
+          </thead>
+          <tbody id="price-body">
+            <tr><td colspan="9" class="loading">Loading prices…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span>Blend 3:1 = (3 × input + output) ÷ 4, a common single-number comparison.</span>
+        <span>* = higher rate above a prompt-size threshold (see row note).</span>
+        <span>UNVERIFIED = not confirmed on the provider's official page.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="calc-h">Cost calculator</h2><span class="sec-num">Daily vs monthly · side by side</span></div>
+    <div class="panel">
+      <div class="panel-bar"><span>Pick up to 4 models · enter your workload</span><span id="calc-month-note">1 month = 30 days</span></div>
+      <div class="calc">
+        <div class="calc-in">
+          <div>
+            <span class="field"><span class="lbl">Models</span></span>
+            <div class="picked-list" id="picked-list"></div>
+            <div class="field" style="margin-top:8px">
+              <label for="add-sel" class="sr-only">Add a model</label>
+              <select id="add-sel"><option value="">+ Add a model…</option></select>
+            </div>
+          </div>
+          <div>
+            <span class="field"><span class="lbl">Input mode</span></span>
+            <div class="seg" role="group" aria-label="Input mode">
+              <button type="button" id="mode-req" aria-pressed="true">Requests / day</button>
+              <button type="button" id="mode-tok" aria-pressed="false">Tokens / day</button>
+            </div>
+          </div>
+          <div id="req-fields" class="grid2">
+            <div class="field" style="grid-column:1/-1"><label for="f-req">Requests per day</label><input type="number" id="f-req" min="0" step="1" inputmode="numeric" value="10000"></div>
+            <div class="field"><label for="f-in">Input tokens / req</label><input type="number" id="f-in" min="0" step="1" inputmode="numeric" value="2000"></div>
+            <div class="field"><label for="f-out">Output tokens / req</label><input type="number" id="f-out" min="0" step="1" inputmode="numeric" value="500"></div>
+          </div>
+          <div id="tok-fields" class="grid2" hidden>
+            <div class="field"><label for="f-tin">Input tokens / day</label><input type="number" id="f-tin" min="0" step="1000" inputmode="numeric" value="20000000"></div>
+            <div class="field"><label for="f-tout">Output tokens / day</label><input type="number" id="f-tout" min="0" step="1000" inputmode="numeric" value="5000000"></div>
+          </div>
+          <div class="field">
+            <label for="f-cache">Share of input served from cache: <span id="cache-val">0%</span></label>
+            <input type="range" id="f-cache" min="0" max="90" step="5" value="0" style="width:100%;accent-color:#111">
+          </div>
+          <div>
+            <span class="field"><span class="lbl">Workload presets</span></span>
+            <div class="presets" id="presets">
+              <button class="chip" type="button" data-p="10000,2000,500">Chat app</button>
+              <button class="chip" type="button" data-p="2000,12000,600">RAG Q&amp;A</button>
+              <button class="chip" type="button" data-p="500,4000,1500">Agent steps</button>
+              <button class="chip" type="button" data-p="100,300000,2000">Long docs</button>
+            </div>
+          </div>
+          <p class="hint">Presets are example workloads, not usage data.</p>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="table-scroll">
+            <table class="calc-table" id="calc-table">
+              <thead><tr><th>Model</th><th>Per request</th><th>Per day</th><th>Per month</th><th class="bar-cell"><span class="sr-only">Relative monthly cost</span></th></tr></thead>
+              <tbody id="calc-body"></tbody>
+            </table>
+          </div>
+          <p class="calc-note" id="calc-note"></p>
+          <div class="calc-actions">
+            <button class="btn small" type="button" id="share-btn"><svg class="i" style="width:14px;height:14px"><use href="#i-link"/></svg>Copy link to this comparison</button>
+            <span class="toast" id="share-toast" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE INPUT -> OUTPUT -->
+<section id="example" aria-labelledby="ex-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ex-h">Sample run</h2><span class="sec-num">Computed live from the table</span></div>
+    <div class="io" id="io-card">
+      <div class="io-col">
+        <span class="io-tag">Input</span>
+        <h3>A chat app</h3>
+        <dl class="kv">
+          <dt>Requests / day</dt><dd>10,000</dd>
+          <dt>Input / request</dt><dd>2,000 tok</dd>
+          <dt>Output / request</dt><dd>500 tok</dd>
+          <dt>Models compared</dt><dd id="io-n">—</dd>
+        </dl>
+      </div>
+      <div class="io-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></div>
+      <div class="io-col io-out">
+        <span class="io-tag">Output</span>
+        <h3>Monthly bill, cheapest vs priciest</h3>
+        <div id="io-result"><p class="mono">Loading…</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-label="Scrolling list of input and output prices per 1M tokens">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- 5. HOW IT WORKS -->
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap" style="padding-top:48px">
+    <div class="sec-head"><h2 id="how-h">How it works</h2><span class="sec-num">3 steps</span></div>
+    <div class="steps">
+      <div class="step"><div class="step-n"><span>01</span></div><h3>Read the source</h3><p>Each price is read from the provider's own pricing page and stored with that URL and the date it was checked.</p></div>
+      <div class="step"><div class="step-n"><span>02</span></div><h3>Label the doubt</h3><p>If a price couldn't be confirmed on the official page, or may change soon, the row is marked UNVERIFIED instead of hidden.</p></div>
+      <div class="step"><div class="step-n"><span>03</span></div><h3>Do the math</h3><p>Filter, sort, and run your own workload. Long-prompt pricing tiers and cache discounts are applied in the calculator.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. STATS (computed from data/prices.json) -->
+<section id="stats" aria-labelledby="stats-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="stats-h">By the numbers</h2><span class="sec-num">From data/prices.json</span></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-v" id="st-models">—</div><div class="stat-l">Models tracked</div></div>
+      <div class="stat"><div class="stat-v" id="st-prov">—</div><div class="stat-l">Providers</div></div>
+      <div class="stat"><div class="stat-v" id="st-ver">—</div><div class="stat-l">Verified on official page</div></div>
+      <div class="stat"><div class="stat-v" id="st-checked">—</div><div class="stat-l">Last checked (UTC)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. STATUS -->
+<section id="status" aria-labelledby="status-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="status-h">Status</h2><span class="sec-num">What's built vs. what's planned</span></div>
+    <div class="status">
+      <div class="status-col">
+        <h3>Live now <span class="pill live-p">LIVE</span></h3>
+        <ul>
+          <li>Price table: sort, search, provider and context filters</li>
+          <li>Verified / unverified label and source link on every row</li>
+          <li>Cost calculator: up to 4 models, daily and monthly cost</li>
+          <li>Long-prompt pricing tiers and cache share in the calculator</li>
+          <li>Shareable comparison links</li>
+          <li>Public JSON of all prices at <a href="data/prices.json">/data/prices.json</a></li>
+        </ul>
+      </div>
+      <div class="status-col planned">
+        <h3>Planned <span class="pill">PLANNED</span></h3>
+        <ul>
+          <li>Planned: automatic daily re-check of each pricing page</li>
+          <li>Planned: price-change history per model</li>
+          <li>Planned: batch and priority-tier prices</li>
+          <li>Planned: more providers (open-weight hosts, regional clouds)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-big" data-coin="ticker-big">$PIDX</div>
+    <div class="foot-row">
+      <span>Lowfloat Labs</span>
+      <a href="https://ponsfamily.com" rel="noopener" data-coin="pons-foot">Pons</a>
+      <a href="docs/">Docs</a>
+      <a href="data/prices.json">Data (JSON)</a>
+      <a href="#" id="foot-gh" hidden>GitHub</a>
+      <a href="#" id="foot-x" hidden>X</a>
+    </div>
+    <p class="disclaimer">Not financial advice. Experimental software. Prices are copied from provider pages and can change at any time; always confirm on the provider's site before you commit spend.</p>
+  </div>
+</footer>
+
+<script src="js/coin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
