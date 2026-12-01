@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs — AI Model Price Index — Lowfloat Labs</title>
+<meta name="description" content="How the Lowfloat Labs AI Model Price Index collects, verifies and calculates AI model API prices, plus the data schema.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Crect x='5' y='21' width='22' height='6' fill='%23FF5B1F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8z"/><path d="M16 8V4H4v12h4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Lowfloat Labs AI Model Price Index, home">
+      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" fill="#D9D7D2" stroke="#111" stroke-width="3"/><rect x="6" y="22" width="22" height="6" fill="#FF5B1F" stroke="#111" stroke-width="2"/><rect x="6" y="7" width="4" height="12" fill="#111"/></svg>
+      <span class="logo-text">Price Index<small>Lowfloat Labs</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./" aria-current="page"><svg class="i"><use href="#i-doc"/></svg>Docs</a>
+      <a href="#" id="nav-gh" hidden><svg class="i"><use href="#i-gh"/></svg><span class="hide-sm">GitHub</span></a>
+      <a href="#" id="nav-x" hidden><svg class="i"><use href="#i-x"/></svg><span class="hide-sm">X</span></a>
+      <a class="btn" href="../#app">Open App</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ca-strip" role="region" aria-label="Coin contract">
+  <div class="wrap">
+    <span class="ca-ticker" data-coin="ticker">$PIDX</span>
+    <span><span class="ca-label">Contract:</span> <span class="ca-value" data-coin="ca">launching today on Pons</span></span>
+    <span class="ca-actions">
+      <button class="ca-btn" type="button" data-coin="copy" aria-disabled="true"><svg class="i"><use href="#i-copy"/></svg><span>Copy CA</span></button>
+      <a class="ca-btn" data-coin="buy" aria-disabled="true" role="link"><svg class="i"><use href="#i-ext"/></svg>Buy on Pons</a>
+      <a class="ca-btn" data-coin="explorer" aria-disabled="true" role="link"><svg class="i"><use href="#i-ext"/></svg>Explorer</a>
+    </span>
+  </div>
+</div>
+
+<main class="doc">
+  <span class="kicker">Docs</span>
+  <h1>How the index works</h1>
+  <p class="lede">The AI Model Price Index is a static table of AI model API prices with a cost calculator. It has no backend and no tracking. Everything comes from one file, <a href="../data/prices.json"><code>/data/prices.json</code></a>.</p>
+
+  <h2>What's in the table</h2>
+  <ul>
+    <li><b>Input / Output</b>: USD per 1 million tokens, at the provider's <b>standard</b> tier. Batch, flex, priority/fast and regional surcharges are not included.</li>
+    <li><b>Cached in</b>: the price per 1M input tokens served from the prompt cache (a "cache hit" or "cache read"). A dash means the provider lists no cached price. Cache-write fees are not shown.</li>
+    <li><b>Blend 3:1</b>: <code>(3 × input + output) ÷ 4</code>. It's one number for rough sorting, assuming three input tokens for every output token. Your real ratio may differ, so use the calculator.</li>
+    <li><b>Context</b>: the maximum context window in tokens, from the provider's model page.</li>
+    <li><b>*</b> marks a model with a long-prompt tier. Above a prompt-size threshold, the whole request is billed at a higher rate. The table shows that rate under the base price.</li>
+  </ul>
+
+  <h2>Verified vs. unverified</h2>
+  <p>Every row stores the URL of the page its price came from and the date it was checked.</p>
+  <table>
+    <thead><tr><th>Label</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge ok">VERIFIED</span></td><td>Each number in the row was read from the provider's own official pricing or docs page on the "checked" date, and confirmed again by a second, independent read.</td></tr>
+      <tr><td><span class="badge unv">UNVERIFIED</span></td><td>The number was read from an official page, but something makes it unreliable: for example, the provider says it's a promotional price that is ending and doesn't publish the next price. These rows stay visible, with the reason in the row note.</td></tr>
+    </tbody>
+  </table>
+  <p>If a price couldn't be read from any page, the model isn't listed. No prices are entered from memory or estimated.</p>
+
+  <h2>How the calculator works</h2>
+  <p>In <b>Requests / day</b> mode, for each model:</p>
+  <pre><code>prompt     = input tokens per request
+rate       = long-prompt rate if prompt ≥ threshold, else base rate
+cost/req   = (input × (1 − cache%) × rate.input
+            + input × cache%       × rate.cached
+            + output               × rate.output) ÷ 1,000,000
+cost/day   = cost/req × requests per day
+cost/month = cost/day × 30</code></pre>
+  <p>In <b>Tokens / day</b> mode, the calculator doesn't know the size of each prompt, so it always uses base-tier rates. If a model has no cached price, the cache share is ignored for that model and full input price is used.</p>
+  <p>Not included: tax, cache-write fees, batch discounts, tool or search fees, image/audio inputs, and regional surcharges. DeepSeek is shown at its peak-hour price; its off-peak price is half.</p>
+  <p>A comparison can be shared as a link. The models and inputs are stored in the part of the URL after <code>#</code>, which is never sent to a server.</p>
+
+  <h2>Data schema</h2>
+  <p><a href="../data/prices.json"><code>/data/prices.json</code></a> is public and can be fetched from any site (CORS is open).</p>
+  <pre><code>{
+  "checked": "2026-11-30",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "providers": { "&lt;id&gt;": { "name": "...", "pricing_url": "https://..." } },
+  "models": [{
+    "id": "gpt-6.2-sol",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "input": 2.00,            // USD per 1M input tokens
+    "cached_input": 0.10,     // USD per 1M cached input tokens, or null
+    "output": 10.00,          // USD per 1M output tokens
+    "context": 1050000,       // tokens
+    "long": {                 // or null
+      "from": 272001,         // first prompt size billed at the long rate
+      "input": 4.00, "cached_input": 0.20, "output": 15.00
+    },
+    "source_url": "https://...",          // where the price was read
+    "context_source_url": "https://...",  // where the context window was read
+    "checked": "2026-11-30",
+    "status": "VERIFIED",                 // or "UNVERIFIED"
+    "notes": ["..."]
+  }]
+}</code></pre>
+
+  <h2>Sources</h2>
+  <p>Every price page used for the current data, with what was read from it:</p>
+  <div class="table-scroll">
+    <table id="src-table">
+      <thead><tr><th>Provider</th><th>Pricing page</th><th>Models</th></tr></thead>
+      <tbody><tr><td colspan="3">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Spotted a wrong price?</h2>
+  <p>Prices change without notice. Check the row's source link first. If the provider's page shows a different number, the index is out of date; the provider's page is always the one that counts.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Prices are re-checked by hand. There is no automatic daily check yet (it's on the planned list).</li>
+    <li>Only text-token pricing is covered. Image, audio, video, embeddings and fine-tuning prices are not.</li>
+    <li>Not financial advice. Experimental software.</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big" data-coin="ticker-big">$PIDX</div>
+    <div class="foot-row">
+      <span>Lowfloat Labs</span>
+      <a href="https://ponsfamily.com" rel="noopener" data-coin="pons-foot">Pons</a>
+      <a href="../">Price Index</a>
+      <a href="../data/prices.json">Data (JSON)</a>
+      <a href="#" id="foot-gh" hidden>GitHub</a>
+      <a href="#" id="foot-x" hidden>X</a>
+    </div>
+    <p class="disclaimer">Not financial advice. Experimental software. Prices are copied from provider pages and can change at any time; always confirm on the provider's site before you commit spend.</p>
+  </div>
+</footer>
+
+<script src="../js/coin.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  fetch("../data/prices.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    var rows = Object.keys(d.providers).map(function (pid) {
+      var p = d.providers[pid];
+      var models = d.models.filter(function (m) { return m.provider === pid; });
+      var urls = {};
+      models.forEach(function (m) { urls[m.source_url] = 1; if (m.context_source_url) urls[m.context_source_url] = 1; });
+      return "<tr><td><b>" + esc(p.name) + "</b></td><td>" + Object.keys(urls).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https:\/\//, "")) + "</a>"; }).join("<br>") +
+        "</td><td>" + models.map(function (m) { return esc(m.model) + (m.status !== "VERIFIED" ? ' <span class="badge unv">UNVERIFIED</span>' : ""); }).join("<br>") + "</td></tr>";
+    });
+    document.querySelector("#src-table tbody").innerHTML = rows.join("");
+  }).catch(function () {
+    document.querySelector("#src-table tbody").innerHTML = '<tr><td colspan="3">Could not load the data file. Open <a href="../data/prices.json">prices.json</a> directly.</td></tr>';
+  });
+})();
+</script>
+</body>
+</html>

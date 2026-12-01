@@ -1,0 +1,62 @@
+# AI Model Price Index — Lowfloat Labs
+
+A sortable, filterable table of AI model API prices (USD per 1M tokens, standard tier) across OpenAI, Anthropic, Google, xAI, Mistral and DeepSeek, plus a cost calculator that shows daily and monthly cost for up to four models side by side.
+
+Static site: plain HTML/CSS/JS, no build step, no backend, no tracking. Coin: `$PIDX` (placeholder ticker, set in `config.js`).
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The app: top bar, CA strip, live strip, table, calculator, sample card, marquee, how it works, stats, status, footer |
+| `docs/index.html` | Public docs: methodology, verified/unverified rules, calculator math, data schema, sources |
+| `config.js` | **The only place the coin details live**: `window.COIN = { ticker, ca, ponsUrl, explorerBase }` and `window.LINKS = { x, github }` |
+| `data/prices.json` | All prices, each with `source_url`, `checked` date and `status` |
+| `js/app.js` | Loads the JSON and renders everything (table, filters, sorting, calculator, share links, stats, marquee) |
+| `js/coin.js` | CA strip and social links, driven by `config.js` |
+| `css/style.css` | All styles |
+| `_headers` | Cloudflare Pages headers (security, `no-cache` on config.js, open CORS on prices.json) |
+
+## Run locally
+
+```bash
+python3 -m http.server 8744
+```
+
+Then open http://127.0.0.1:8744/. A server is needed because the page fetches `data/prices.json`.
+
+## Deploy (Cloudflare Pages)
+
+```bash
+npx wrangler pages deploy . --project-name lowfloat-price-index --branch main
+```
+
+`README.md`, `STATUS.md` and dotfiles are harmless if uploaded, but the deploy script in STATUS.md stages only the site files.
+
+## Launch morning: set the contract address
+
+1. Edit `config.js`: set `ca` to the contract address and `ponsUrl` to the coin's Pons page. Optionally set `explorerBase` (Robinhood Chain explorer token URL prefix; the page appends the CA).
+2. Redeploy with the command above (about 1 minute).
+3. Open the live site and check: the CA shows, Copy CA copies, and Buy on Pons opens the right page.
+
+While `ca` is `null`, the strip says "launching today on Pons" and Copy / Buy / Explorer are disabled. GitHub and X links stay hidden until set in `window.LINKS`.
+
+## Updating prices
+
+1. Open each provider's official pricing page (URLs are in `providers` and each row's `source_url`).
+2. Update the numbers and set `checked` to today's date (UTC).
+3. `status` is `"VERIFIED"` only if every number in the row was read from the official page. Otherwise use `"UNVERIFIED"` and say why in `notes`.
+4. Never add a price that wasn't read from a page. If it can't be read, leave the model out.
+
+## Data sources
+
+All prices come from the providers' own pages, read on 2026-11-30:
+
+- OpenAI: https://developers.openai.com/api/docs/pricing (context windows: developers.openai.com/api/docs/models)
+- Anthropic: https://platform.claude.com/docs/en/about-claude/pricing (context windows: /docs/en/about-claude/models/overview)
+- Google: https://aistudio.google.com/docs/pricing (context windows: aistudio.google.com/docs/models)
+- xAI: https://docs.grok.com/docs/models
+- Mistral: https://docs.mistral.ai/inference/pricing (context windows: per-model pages on docs.mistral.ai)
+- DeepSeek: https://api-docs.deepseek.com/quick_start/pricing
+
+Not financial advice. Experimental software.

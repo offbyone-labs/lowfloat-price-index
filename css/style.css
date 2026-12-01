@@ -18,6 +18,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
@@ -122,7 +123,8 @@ input:focus, select:focus { outline: 3px solid var(--signal); outline-offset: 0;
 /* ---------- table ---------- */
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table.prices { width: 100%; border-collapse: collapse; font-size: 15px; }
-.prices th, .prices td { padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--ink); vertical-align: middle; }
+.prices td.cell-model { min-width: 250px; }
+.prices th, .prices td { padding: 10px 10px; text-align: left; border-bottom: 2px solid var(--ink); vertical-align: middle; }
 .prices thead th { font: 700 11px/1.15 var(--mono); text-transform: uppercase; letter-spacing: .08em; background: var(--concrete); border-bottom: var(--rule); position: sticky; top: 0; z-index: 1; white-space: nowrap; }
 .prices th.num, .prices td.num { text-align: right; }
 .prices td.num { font-family: var(--mono); font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }

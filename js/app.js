@@ -43,12 +43,20 @@
     if (n === 0) return "$0.00";
     if (n >= 1000) return "$" + Math.round(n).toLocaleString("en-US");
     if (n >= 0.01) return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return fmtPer(n);
+  }
+  /* Per-request costs: keep 3 significant figures below $1 so small differences stay visible. */
+  function fmtPer(n) {
+    if (!isFinite(n)) return "—";
+    if (n >= 1 || n === 0) return fmtUSD(n);
     if (n < 0.000001) return "<$0.000001";
-    return "$" + Number(n.toPrecision(2)).toFixed(Math.min(8, 1 - Math.floor(Math.log10(n))));
+    var s = Number(n.toPrecision(3)).toFixed(Math.min(8, 2 - Math.floor(Math.log10(n)))).replace(/0+$/, "");
+    if ((s.split(".")[1] || "").length < 2) s = Number(s).toFixed(2);
+    return "$" + s;
   }
   function fmtCtx(n) {
     if (!n) return "—";
-    if (n >= 1e6) return (Math.round(n / 1e5) / 10).toString().replace(/\.0$/, "") + "M";
+    if (n >= 1e6) return String(Math.round(n / 1e4) / 100) + "M";
     if (n >= 1000) return Math.round(n / 1000) + "K";
     return String(n);
   }
@@ -263,7 +271,7 @@
       if (r.m.id === cheapest) tags += ' <span class="badge ok">CHEAPEST</span>';
       return '<tr' + (r.m.id === cheapest ? ' class="cheapest"' : "") + ">" +
         '<td><span class="m-name">' + esc(r.m.model) + "</span>" + tags + '<span class="m-prov">' + esc(provName(r.m)) + "</span></td>" +
-        "<td>" + (r.per == null ? "—" : fmtUSD(r.per)) + "</td>" +
+        "<td>" + (r.per == null ? "—" : fmtPer(r.per)) + "</td>" +
         '<td class="big">' + fmtUSD(r.day) + "</td>" +
         '<td class="big">' + fmtUSD(r.day * DAYS_PER_MONTH) + "</td>" +
         '<td class="bar-cell"><div class="bar" style="width:' + Math.max(1, (r.day / max) * 100).toFixed(1) + '%"></div></td></tr>';
