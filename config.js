@@ -20,6 +20,6 @@ window.COIN = {
 
 /* Social links. Leave null to hide the link (never point to a dead page). */
 window.LINKS = {
-  x: null,
+  x: "https://x.com/LowFloatLabs",
   github: null
 };
